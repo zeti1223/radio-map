@@ -67,11 +67,11 @@ export interface MapMarker {
 }
 
 export const TYPE_META: Record<string, { label: string; color: string }> = {
-  USER: { label: "Active radio", color: "#e8590c" },
-  REPEATER: { label: "Repeater", color: "#1c7ed6" },
-  PARROT: { label: "Parrot", color: "#7048e8" },
-  SDR: { label: "SDR-receiver", color: "#2f9e44" },
-  STATION: { label: "Station", color: "#c2255c" },
+  USER: { label: "Active radio", color: "oklch(0.76 0.1 43)" },
+  REPEATER: { label: "Repeater", color: "oklch(0.76 0.1 223)" },
+  PARROT: { label: "Parrot", color: "oklch(0.7 0.05 260)" },
+  SDR: { label: "SDR-receiver", color: "oklch(0.7 0.05 160)" },
+  STATION: { label: "Station", color: "oklch(0.7 0.05 30)" },
 };
 
 export const MODES: { value: ModeKey; label: string }[] = [

@@ -69,21 +69,21 @@ async function end() {
 <template>
   <div class="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-3 items-start">
     <form
-      class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
+      class="bg-bg border border-border rounded-xl p-3"
       @submit.prevent="submit"
     >
-      <h2 class="m-0 mb-2 text-lg font-bold">Check-in</h2>
+      <h2 class="m-0 mb-2 text-lg font-bold text-text">Check-in</h2>
       <div
         v-if="active"
-        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3 mb-2"
+        class="bg-bg-light border border-info rounded-xl p-3 mb-2"
       >
-        <b>Active:</b> {{ fmtFreq(active.freqMhz) }} ·
+        <b class="text-info">Active:</b> {{ fmtFreq(active.freqMhz) }} ·
         {{ modeLabel(active.mode) }}
-        <div class="text-muted dark:text-muted-dark text-xs">
+        <div class="text-text-muted text-xs">
           Until: {{ fmtTime(active.expiresAt) }}
         </div>
         <button
-          class="bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark border border-line dark:border-line-dark px-3.5 py-2 rounded-lg cursor-pointer mt-2.5"
+          class="bg-bg text-text border border-border hover:border-danger hover:text-danger px-3.5 py-2 rounded-lg cursor-pointer mt-2.5 transition-colors"
           type="button"
           @click="end"
         >
@@ -92,25 +92,21 @@ async function end() {
       </div>
       <div class="flex gap-2">
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+          <label class="block text-xs text-text-muted mt-2 mb-0.5"
             >Frequency (MHz)</label
           ><input
             v-model="f.freqMhz"
             type="number"
             step="0.0001"
             required
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           />
         </div>
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
-            >Mode</label
-          >
+          <label class="block text-xs text-text-muted mt-2 mb-0.5">Mode</label>
           <select
             v-model="f.mode"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           >
             <option v-for="m in MODES" :key="m.value" :value="m.value">
               {{ m.label }}
@@ -120,8 +116,7 @@ async function end() {
       </div>
       <div class="flex gap-2">
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+          <label class="block text-xs text-text-muted mt-2 mb-0.5"
             >Duration (minutes)</label
           ><input
             v-model="f.durationMin"
@@ -129,34 +124,31 @@ async function end() {
             min="5"
             max="720"
             required
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           />
         </div>
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+          <label class="block text-xs text-text-muted mt-2 mb-0.5"
             >Name of Location</label
           ><input
             v-model="f.locationName"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           />
         </div>
       </div>
-      <label class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
-        >Note</label
-      >
+      <label class="block text-xs text-text-muted mt-2 mb-0.5">Note</label>
       <input
         v-model="f.note"
         maxlength="300"
         placeholder="e.g., CQ call"
-        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+        class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text placeholder:text-text-muted/60"
       />
-      <p class="text-muted dark:text-muted-dark text-xs mt-2">
+      <p class="text-text-muted text-xs mt-2">
         Click on the map to go to the location ({{ pos.lat.toFixed(3) }},
         {{ pos.lon.toFixed(3) }}). We'll round the distance to ~100 m.
       </p>
       <button
-        class="bg-accent dark:bg-accent-dark text-white border-0 px-3.5 py-2 rounded-lg cursor-pointer mt-2.5"
+        class="bg-primary text-bg-dark font-semibold border-0 px-3.5 py-2 rounded-lg cursor-pointer mt-2.5 hover:bg-secondary transition-colors"
         type="submit"
       >
         Login

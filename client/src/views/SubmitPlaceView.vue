@@ -52,19 +52,18 @@ async function submit() {
 <template>
   <div class="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-3 items-start">
     <form
-      class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
+      class="bg-bg border border-border rounded-xl p-3"
       @submit.prevent="submit"
     >
-      <h2 class="m-0 mb-2 text-lg font-bold">Submit a New Location</h2>
+      <h2 class="m-0 mb-2 text-lg font-bold text-text">
+        Submit a New Location
+      </h2>
       <div class="flex gap-2">
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
-            >Type</label
-          >
+          <label class="block text-xs text-text-muted mt-2 mb-0.5">Type</label>
           <select
             v-model="f.type"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           >
             <option value="REPEATER">Repeater</option>
             <option value="PARROT">Parrot</option>
@@ -73,56 +72,48 @@ async function submit() {
           </select>
         </div>
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+          <label class="block text-xs text-text-muted mt-2 mb-0.5"
             >Call sign</label
           ><input
             v-model="f.callsign"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           />
         </div>
       </div>
-      <label class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
-        >Name</label
-      >
+      <label class="block text-xs text-text-muted mt-2 mb-0.5">Name</label>
       <input
         v-model="f.name"
         required
-        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+        class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
       />
       <div class="flex gap-2">
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+          <label class="block text-xs text-text-muted mt-2 mb-0.5"
             >Frequency (MHz)</label
           ><input
             v-model="f.freqMhz"
             type="number"
             step="0.0001"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           />
         </div>
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+          <label class="block text-xs text-text-muted mt-2 mb-0.5"
             >Shift (MHz)</label
           ><input
             v-model="f.shiftMhz"
             type="number"
             step="0.001"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           />
         </div>
       </div>
       <div class="flex gap-2">
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
-            >Mode</label
-          >
+          <label class="block text-xs text-text-muted mt-2 mb-0.5">Mode</label>
           <select
             v-model="f.mode"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
           >
             <option v-for="m in MODES" :key="m.value" :value="m.value">
               {{ m.label }}
@@ -130,24 +121,21 @@ async function submit() {
           </select>
         </div>
         <div class="flex-1 min-w-0">
-          <label
-            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+          <label class="block text-xs text-text-muted mt-2 mb-0.5"
             >CTCSS / DCS</label
           ><input
             v-model="f.tone"
             placeholder="88.5 Hz"
-            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text placeholder:text-text-muted/60"
           />
         </div>
       </div>
-      <label class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
-        >Note</label
-      >
+      <label class="block text-xs text-text-muted mt-2 mb-0.5">Note</label>
       <input
         v-model="f.note"
-        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+        class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
       />
-      <p class="text-muted dark:text-muted-dark text-xs mt-2">
+      <p class="text-text-muted text-xs mt-2">
         Location:
         {{
           pos
@@ -156,7 +144,7 @@ async function submit() {
         }}
       </p>
       <button
-        class="bg-accent dark:bg-accent-dark text-white border-0 px-3.5 py-2 rounded-lg cursor-pointer mt-2.5"
+        class="bg-primary text-bg-dark font-semibold border-0 px-3.5 py-2 rounded-lg cursor-pointer mt-2.5 hover:bg-secondary transition-colors"
         type="submit"
       >
         Send

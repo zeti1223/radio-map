@@ -27,7 +27,7 @@ function render() {
   for (const m of props.markers) {
     const c = L.circleMarker([m.lat, m.lon], {
       radius: 8,
-      color: "#fff",
+      color: "oklch(0.96 0.04 223)",
       weight: 2,
       fillColor: m.color,
       fillOpacity: 1,
@@ -52,7 +52,7 @@ function renderPick() {
   if (props.picked) {
     pickMarker = L.circleMarker([props.picked.lat, props.picked.lon], {
       radius: 11,
-      color: "#e8590c",
+      color: "oklch(0.76 0.1 43)",
       weight: 3,
       fillOpacity: 0.15,
     }).addTo(map);
@@ -94,6 +94,6 @@ onBeforeUnmount(() => map?.remove());
 <template>
   <div
     ref="el"
-    class="h-[70vh] min-h-[360px] rounded-xl overflow-hidden border border-line dark:border-line-dark"
+    class="h-[70vh] min-h-[360px] rounded-xl overflow-hidden border border-border"
   ></div>
 </template>

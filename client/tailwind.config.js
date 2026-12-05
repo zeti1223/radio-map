@@ -4,31 +4,25 @@ export default {
     extend: {
       colors: {
         bg: {
-          DEFAULT: "#f4f5f7",
-          dark: "#14171c",
+          dark: "oklch(0.1 0.02 223)",
+          DEFAULT: "oklch(0.15 0.02 223)",
+          light: "oklch(0.2 0.02 223)",
         },
-        surface: {
-          DEFAULT: "#ffffff",
-          dark: "#1d2128",
+        text: {
+          DEFAULT: "oklch(0.96 0.04 223)",
+          muted: "oklch(0.76 0.04 223)",
         },
-        ink: {
-          DEFAULT: "#1b1f24",
-          dark: "#e8eaed",
+        highlight: "oklch(0.5 0.04 223)",
+        border: {
+          DEFAULT: "oklch(0.4 0.04 223)",
+          muted: "oklch(0.3 0.04 223)",
         },
-        muted: {
-          DEFAULT: "#667085",
-          dark: "#98a2b3",
-        },
-        line: {
-          DEFAULT: "#dde1e7",
-          dark: "#2c323c",
-        },
-        accent: {
-          DEFAULT: "#e8590c",
-          dark: "#ff922b",
-        },
-        danger: "#e03131",
-        success: "#2f9e44",
+        primary: "oklch(0.76 0.1 223)",
+        secondary: "oklch(0.76 0.1 43)",
+        danger: "oklch(0.7 0.05 30)",
+        warning: "oklch(0.7 0.05 100)",
+        success: "oklch(0.7 0.05 160)",
+        info: "oklch(0.7 0.05 260)",
       },
       fontFamily: {
         sans: ["system-ui", "-apple-system", '"Segoe UI"', "sans-serif"],

@@ -109,6 +109,12 @@ const statusLabel = {
   DISPUTED: "Disputed data",
 };
 
+const statusClass = {
+  PENDING: "text-warning border-warning",
+  VERIFIED: "text-success border-success",
+  DISPUTED: "text-danger border-danger",
+};
+
 async function report() {
   msg.value = "";
   try {
@@ -127,11 +133,9 @@ async function report() {
 
 <template>
   <div class="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-3">
-    <aside
-      class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
-    >
+    <aside class="bg-bg border border-border rounded-xl p-3">
       <h3
-        class="m-0 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-muted dark:text-muted-dark"
+        class="m-0 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-text-muted"
       >
         Filters
       </h3>
@@ -139,9 +143,14 @@ async function report() {
         <label
           v-for="(m, k) in TYPE_META"
           :key="k"
-          class="flex items-center gap-1 border border-line dark:border-line-dark px-2 py-0.5 rounded-full cursor-pointer text-xs"
+          class="flex items-center gap-1 bg-bg-light border border-border-muted hover:border-highlight px-2 py-0.5 rounded-full cursor-pointer text-xs transition-colors"
         >
-          <input v-model="types" type="checkbox" :value="k" class="w-auto" />
+          <input
+            v-model="types"
+            type="checkbox"
+            :value="k"
+            class="w-auto accent-primary"
+          />
           <i
             class="w-2.5 h-2.5 rounded-full inline-block shrink-0"
             :style="{ background: m.color }"
@@ -152,19 +161,19 @@ async function report() {
       <input
         v-model="q"
         placeholder="Search: call sign, name"
-        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+        class="w-full px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text placeholder:text-text-muted/60"
       />
       <div class="flex gap-2 mt-2">
         <select
           v-model="band"
-          class="flex-1 min-w-0 px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+          class="flex-1 min-w-0 px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
         >
           <option value="">All bands</option>
           <option v-for="b in BANDS" :key="b">{{ b }}</option>
         </select>
         <select
           v-model="mode"
-          class="flex-1 min-w-0 px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+          class="flex-1 min-w-0 px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text"
         >
           <option value="">All mode</option>
           <option v-for="m in MODES" :key="m.value" :value="m.value">
@@ -173,7 +182,7 @@ async function report() {
         </select>
       </div>
       <h3
-        class="mt-3.5 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-muted dark:text-muted-dark"
+        class="mt-3.5 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-text-muted"
       >
         Results ({{ items.length }})
       </h3>
@@ -181,15 +190,15 @@ async function report() {
         <li
           v-for="it in items"
           :key="it.id"
-          class="py-[7px] border-b border-line dark:border-line-dark cursor-pointer"
+          class="py-[7px] px-1 border-b border-border-muted hover:bg-bg-light cursor-pointer rounded transition-colors"
           @click="selectedId = it.id"
         >
           <i
             class="w-2.5 h-2.5 rounded-full inline-block mr-1.5"
             :style="{ background: it.color }"
           ></i>
-          <b>{{ it.title }}</b>
-          <div class="text-muted dark:text-muted-dark text-xs">
+          <b class="text-text">{{ it.title }}</b>
+          <div class="text-text-muted text-xs">
             {{ it.sub }}
           </div>
         </li>
@@ -204,91 +213,88 @@ async function report() {
       />
       <div
         v-if="selPlace"
-        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3 mt-3"
+        class="bg-bg border border-border rounded-xl p-3 mt-3"
       >
-        <b>{{ selPlace.callsign }}</b> {{ selPlace.name }}
-        <div>
+        <b class="text-primary">{{ selPlace.callsign }}</b> {{ selPlace.name }}
+        <div class="mt-1">
           <span
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs"
             >{{ TYPE_META[selPlace.type].label }}</span
           >
           <span
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs text-secondary"
             >{{ fmtFreq(selPlace.freqMhz) }}</span
           >
           <span
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs text-info"
             >{{ modeLabel(selPlace.mode) }}</span
           >
           <span
             v-if="selPlace.shiftMhz"
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs"
             >Shift: {{ selPlace.shiftMhz }} MHz</span
           >
           <span
             v-if="selPlace.tone"
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs"
             >{{ selPlace.tone }}</span
           >
           <span
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            :class="statusClass[selPlace.status]"
             >{{ statusLabel[selPlace.status] }}</span
           >
         </div>
-        <div
-          v-if="selPlace.note"
-          class="text-muted dark:text-muted-dark text-xs"
-        >
+        <div v-if="selPlace.note" class="text-text-muted text-xs mt-1">
           {{ selPlace.note }}
         </div>
         <div v-if="auth.user" class="flex gap-2 mt-2">
           <input
             v-model="reason"
             placeholder="What's the problem? (e.g., the frequency is different)"
-            class="flex-1 min-w-0 px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+            class="flex-1 min-w-0 px-[9px] py-[7px] border border-border focus:border-highlight focus:outline-none rounded-lg bg-bg-dark text-text placeholder:text-text-muted/60"
           />
           <button
-            class="bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark border border-line dark:border-line-dark px-3.5 py-2 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+            class="bg-bg-light text-text border border-border hover:border-highlight px-3.5 py-2 rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             @click="report"
           >
             Report a Problem
           </button>
         </div>
-        <div v-if="msg" class="text-muted dark:text-muted-dark text-xs">
+        <div v-if="msg" class="text-info text-xs mt-1">
           {{ msg }}
         </div>
       </div>
       <div
         v-if="selCheckin"
-        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3 mt-3"
+        class="bg-bg border border-border rounded-xl p-3 mt-3"
       >
-        <b>{{ selCheckin.user.callsign ?? selCheckin.user.username }}</b>
+        <b class="text-secondary">{{
+          selCheckin.user.callsign ?? selCheckin.user.username
+        }}</b>
         <template v-if="selCheckin.user.callsign">{{
           selCheckin.user.username
         }}</template>
-        <div>
+        <div class="mt-1">
           <span
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs text-secondary"
             >{{ fmtFreq(selCheckin.freqMhz) }}</span
           >
           <span
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs text-info"
             >{{ modeLabel(selCheckin.mode) }}</span
           >
           <span
             v-if="selCheckin.locationName"
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs"
             >{{ selCheckin.locationName }}</span
           >
           <span
-            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            class="inline-block bg-bg-light border border-border-muted rounded-md px-1.5 my-0.5 mr-1 text-xs text-text-muted"
             >Until: {{ fmtTime(selCheckin.expiresAt) }}</span
           >
         </div>
-        <div
-          v-if="selCheckin.note"
-          class="text-muted dark:text-muted-dark text-xs"
-        >
+        <div v-if="selCheckin.note" class="text-text-muted text-xs mt-1">
           {{ selCheckin.note }}
         </div>
       </div>

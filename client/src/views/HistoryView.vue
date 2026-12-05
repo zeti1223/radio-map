@@ -39,53 +39,49 @@ const max = computed(() =>
 <template>
   <div class="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-3 items-start">
     <div>
-      <div
-        v-if="stats"
-        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
-      >
-        <h2 class="m-0 mb-2 text-lg font-bold">Statistics</h2>
-        <p class="text-muted dark:text-muted-dark text-xs mb-2">
+      <div v-if="stats" class="bg-bg border border-border rounded-xl p-3">
+        <h2 class="m-0 mb-2 text-lg font-bold text-text">Statistics</h2>
+        <p class="text-text-muted text-xs mb-2">
           {{ stats.totalCheckins }} check-ins · {{ stats.totalMinutes }} minutes
           total
         </p>
         <h3
-          class="m-0 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-muted dark:text-muted-dark"
+          class="m-0 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-text-muted"
         >
           Bands
         </h3>
-        <div v-for="b in stats.byBand" :key="b.key">
-          <div class="text-muted dark:text-muted-dark text-xs">
+        <div v-for="b in stats.byBand" :key="b.key" class="mb-1.5">
+          <div class="text-text-muted text-xs">
             {{ b.key }} · {{ b.minutes }} minutes
           </div>
           <div
-            class="h-2 bg-accent dark:bg-accent-dark rounded"
+            class="h-2 bg-primary rounded"
             :style="{ width: (b.minutes / max) * 100 + '%' }"
           ></div>
         </div>
         <h3
-          class="mt-3 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-muted dark:text-muted-dark"
+          class="mt-3 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-text-muted"
         >
           Most Common Frequencies
         </h3>
         <div v-for="f in stats.topFreqs" :key="f.key">
-          {{ f.key }} MHz
-          <span class="text-muted dark:text-muted-dark text-xs"
-            >· {{ f.minutes }} minutes</span
+          <span class="text-secondary">{{ f.key }} MHz</span>
+          <span class="text-text-muted text-xs">
+            · {{ f.minutes }} minutes</span
           >
         </div>
       </div>
-      <div
-        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3 mt-3"
-      >
-        <h2 class="m-0 mb-2 text-lg font-bold">Logs</h2>
+      <div class="bg-bg border border-border rounded-xl p-3 mt-3">
+        <h2 class="m-0 mb-2 text-lg font-bold text-text">Logs</h2>
         <ul class="list-none p-0 m-0 max-h-[50vh] overflow-y-auto">
           <li
             v-for="c in rows"
             :key="c.id"
-            class="py-[7px] border-b border-line dark:border-line-dark"
+            class="py-[7px] border-b border-border-muted"
           >
-            <b>{{ fmtFreq(c.freqMhz) }}</b> {{ modeLabel(c.mode) }}
-            <div class="text-muted dark:text-muted-dark text-xs">
+            <b class="text-text">{{ fmtFreq(c.freqMhz) }}</b>
+            <span class="text-info ml-1">{{ modeLabel(c.mode) }}</span>
+            <div class="text-text-muted text-xs">
               {{ fmtTime(c.startedAt) }} · {{ c.locationName ?? "—" }}
             </div>
           </li>

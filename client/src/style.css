@@ -3,11 +3,11 @@
 
 @layer base {
   body {
-    @apply m-0 bg-bg text-ink dark:bg-bg-dark dark:text-ink-dark text-[14px] leading-[1.5] font-sans;
+    @apply m-0 bg-bg-dark text-text text-[14px] leading-[1.5] font-sans;
   }
 
   a {
-    @apply text-accent dark:text-accent-dark no-underline;
+    @apply text-primary no-underline;
   }
 }
 
