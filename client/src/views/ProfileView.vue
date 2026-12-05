@@ -56,30 +56,73 @@ async function delEq(id: number) {
 </script>
 
 <template>
-  <div class="two">
-    <form class="card" @submit.prevent="save">
-      <h2>{{ auth.user?.callsign || auth.user?.username }}</h2>
-      <label class="f">Name</label>
-      <input v-model="form.username" required />
-      <label class="f">Call sign (optional)</label>
-      <input v-model="form.callsign" placeholder="HA5ABC" maxlength="12" />
-      <label class="f">Introduction</label>
-      <textarea v-model="form.bio" rows="4" maxlength="500"></textarea>
-      <button class="btn" type="submit">Save</button>
-      <div v-if="msg" class="ok">{{ msg }}</div>
+  <div class="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-3 items-start">
+    <form
+      class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
+      @submit.prevent="save"
+    >
+      <h2 class="m-0 mb-2 text-lg font-bold">
+        {{ auth.user?.callsign || auth.user?.username }}
+      </h2>
+      <label class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+        >Name</label
+      >
+      <input
+        v-model="form.username"
+        required
+        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+      />
+      <label class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+        >Call sign (optional)</label
+      >
+      <input
+        v-model="form.callsign"
+        placeholder="HA5ABC"
+        maxlength="12"
+        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+      />
+      <label class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+        >Introduction</label
+      >
+      <textarea
+        v-model="form.bio"
+        rows="4"
+        maxlength="500"
+        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+      ></textarea>
+      <button
+        class="bg-accent dark:bg-accent-dark text-white border-0 px-3.5 py-2 rounded-lg cursor-pointer mt-2.5"
+        type="submit"
+      >
+        Save
+      </button>
+      <div v-if="msg" class="text-success mt-2">{{ msg }}</div>
     </form>
-    <div class="card">
-      <h2>Equipment</h2>
-      <ul class="list">
-        <li v-for="e in equipment" :key="e.id" style="cursor: default">
-          <span class="tag">{{ kindLabel[e.kind] }}</span> {{ e.name }}
-          <a href="#" style="float: right" @click.prevent="delEq(e.id)"
-            >Delete</a
-          >
+    <div
+      class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
+    >
+      <h2 class="m-0 mb-2 text-lg font-bold">Equipment</h2>
+      <ul class="list-none p-0 m-0 max-h-[50vh] overflow-y-auto">
+        <li
+          v-for="e in equipment"
+          :key="e.id"
+          class="py-[7px] border-b border-line dark:border-line-dark flex items-center justify-between gap-2"
+        >
+          <span>
+            <span
+              class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+              >{{ kindLabel[e.kind] }}</span
+            >
+            {{ e.name }}
+          </span>
+          <a href="#" @click.prevent="delEq(e.id)">Delete</a>
         </li>
       </ul>
-      <div class="row" style="margin-top: 8px">
-        <select v-model="eq.kind" style="max-width: 110px">
+      <div class="flex gap-2 mt-2">
+        <select
+          v-model="eq.kind"
+          class="max-w-[110px] px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+        >
           <option v-for="(l, k) in kindLabel" :key="k" :value="k">
             {{ l }}
           </option>
@@ -87,9 +130,13 @@ async function delEq(id: number) {
         <input
           v-model="eq.name"
           placeholder="pl. Yaesu FT-818"
+          class="flex-1 min-w-0 px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
           @keyup.enter="addEq"
         />
-        <button class="btn ghost" style="flex: 0; margin: 0" @click="addEq">
+        <button
+          class="bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark border border-line dark:border-line-dark px-3.5 py-2 rounded-lg cursor-pointer shrink-0"
+          @click="addEq"
+        >
           Add
         </button>
       </div>

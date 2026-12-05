@@ -67,54 +67,102 @@ async function end() {
 </script>
 
 <template>
-  <div class="two">
-    <form class="card" @submit.prevent="submit">
-      <h2>Check-in</h2>
-      <div v-if="active" class="card" style="margin-bottom: 8px">
+  <div class="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-3 items-start">
+    <form
+      class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
+      @submit.prevent="submit"
+    >
+      <h2 class="m-0 mb-2 text-lg font-bold">Check-in</h2>
+      <div
+        v-if="active"
+        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3 mb-2"
+      >
         <b>Active:</b> {{ fmtFreq(active.freqMhz) }} ·
         {{ modeLabel(active.mode) }}
-        <div class="mu">Until: {{ fmtTime(active.expiresAt) }}</div>
-        <button class="btn ghost" type="button" @click="end">End</button>
-      </div>
-      <div class="row">
-        <div>
-          <label class="f">Frequency (MHz)</label
-          ><input v-model="f.freqMhz" type="number" step="0.0001" required />
+        <div class="text-muted dark:text-muted-dark text-xs">
+          Until: {{ fmtTime(active.expiresAt) }}
         </div>
-        <div>
-          <label class="f">Mode</label>
-          <select v-model="f.mode">
+        <button
+          class="bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark border border-line dark:border-line-dark px-3.5 py-2 rounded-lg cursor-pointer mt-2.5"
+          type="button"
+          @click="end"
+        >
+          End
+        </button>
+      </div>
+      <div class="flex gap-2">
+        <div class="flex-1 min-w-0">
+          <label
+            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+            >Frequency (MHz)</label
+          ><input
+            v-model="f.freqMhz"
+            type="number"
+            step="0.0001"
+            required
+            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+          />
+        </div>
+        <div class="flex-1 min-w-0">
+          <label
+            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+            >Mode</label
+          >
+          <select
+            v-model="f.mode"
+            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+          >
             <option v-for="m in MODES" :key="m.value" :value="m.value">
               {{ m.label }}
             </option>
           </select>
         </div>
       </div>
-      <div class="row">
-        <div>
-          <label class="f">Duration (minutes)</label
+      <div class="flex gap-2">
+        <div class="flex-1 min-w-0">
+          <label
+            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+            >Duration (minutes)</label
           ><input
             v-model="f.durationMin"
             type="number"
             min="5"
             max="720"
             required
+            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
           />
         </div>
-        <div>
-          <label class="f">Name of Location</label
-          ><input v-model="f.locationName" />
+        <div class="flex-1 min-w-0">
+          <label
+            class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+            >Name of Location</label
+          ><input
+            v-model="f.locationName"
+            class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+          />
         </div>
       </div>
-      <label class="f">Note</label>
-      <input v-model="f.note" maxlength="300" placeholder="e.g., CQ call" />
-      <p class="mu">
+      <label class="block text-xs text-muted dark:text-muted-dark mt-2 mb-0.5"
+        >Note</label
+      >
+      <input
+        v-model="f.note"
+        maxlength="300"
+        placeholder="e.g., CQ call"
+        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+      />
+      <p class="text-muted dark:text-muted-dark text-xs mt-2">
         Click on the map to go to the location ({{ pos.lat.toFixed(3) }},
         {{ pos.lon.toFixed(3) }}). We'll round the distance to ~100 m.
       </p>
-      <button class="btn" type="submit">Login</button>
-      <div v-if="msg" class="ok">{{ msg }}</div>
-      <div v-if="err" class="err">{{ err }}</div>
+      <button
+        class="bg-accent dark:bg-accent-dark text-white border-0 px-3.5 py-2 rounded-lg cursor-pointer mt-2.5"
+        type="submit"
+      >
+        Login
+      </button>
+      <div v-if="msg" class="text-success mt-2">{{ msg }}</div>
+      <div v-if="err" class="text-danger mt-2">{{ err }}</div>
     </form>
     <RadioMap :markers="markers" pickable :picked="pos" @pick="pos = $event" />
   </div>

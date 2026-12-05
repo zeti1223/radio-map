@@ -92,5 +92,8 @@ onBeforeUnmount(() => map?.remove());
 </script>
 
 <template>
-  <div ref="el" class="mapbox"></div>
+  <div
+    ref="el"
+    class="h-[70vh] min-h-[360px] rounded-xl overflow-hidden border border-line dark:border-line-dark"
+  ></div>
 </template>

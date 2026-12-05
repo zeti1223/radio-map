@@ -126,86 +126,171 @@ async function report() {
 </script>
 
 <template>
-  <div class="split">
-    <aside class="card">
-      <h3>Filters</h3>
-      <div class="chips">
-        <label v-for="(m, k) in TYPE_META" :key="k" class="chip">
-          <input v-model="types" type="checkbox" :value="k" />
-          <i class="dot" :style="{ background: m.color }"></i>{{ m.label }}
+  <div class="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-3">
+    <aside
+      class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3"
+    >
+      <h3
+        class="m-0 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-muted dark:text-muted-dark"
+      >
+        Filters
+      </h3>
+      <div class="flex flex-wrap gap-1.5 mb-2">
+        <label
+          v-for="(m, k) in TYPE_META"
+          :key="k"
+          class="flex items-center gap-1 border border-line dark:border-line-dark px-2 py-0.5 rounded-full cursor-pointer text-xs"
+        >
+          <input v-model="types" type="checkbox" :value="k" class="w-auto" />
+          <i
+            class="w-2.5 h-2.5 rounded-full inline-block shrink-0"
+            :style="{ background: m.color }"
+          ></i
+          >{{ m.label }}
         </label>
       </div>
-      <input v-model="q" placeholder="Search: call sign, name" />
-      <div class="row" style="margin-top: 8px">
-        <select v-model="band">
+      <input
+        v-model="q"
+        placeholder="Search: call sign, name"
+        class="w-full px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+      />
+      <div class="flex gap-2 mt-2">
+        <select
+          v-model="band"
+          class="flex-1 min-w-0 px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+        >
           <option value="">All bands</option>
           <option v-for="b in BANDS" :key="b">{{ b }}</option>
         </select>
-        <select v-model="mode">
+        <select
+          v-model="mode"
+          class="flex-1 min-w-0 px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
+        >
           <option value="">All mode</option>
           <option v-for="m in MODES" :key="m.value" :value="m.value">
             {{ m.label }}
           </option>
         </select>
       </div>
-      <h3 style="margin-top: 14px">Results ({{ items.length }})</h3>
-      <ul class="list">
-        <li v-for="it in items" :key="it.id" @click="selectedId = it.id">
-          <i class="dot" :style="{ background: it.color }"></i>
+      <h3
+        class="mt-3.5 mb-2 text-[13px] font-bold uppercase tracking-[0.05em] text-muted dark:text-muted-dark"
+      >
+        Results ({{ items.length }})
+      </h3>
+      <ul class="list-none p-0 m-0 max-h-[50vh] overflow-y-auto">
+        <li
+          v-for="it in items"
+          :key="it.id"
+          class="py-[7px] border-b border-line dark:border-line-dark cursor-pointer"
+          @click="selectedId = it.id"
+        >
+          <i
+            class="w-2.5 h-2.5 rounded-full inline-block mr-1.5"
+            :style="{ background: it.color }"
+          ></i>
           <b>{{ it.title }}</b>
-          <div class="mu">{{ it.sub }}</div>
+          <div class="text-muted dark:text-muted-dark text-xs">
+            {{ it.sub }}
+          </div>
         </li>
       </ul>
     </aside>
 
-    <section class="mapcol">
+    <section class="relative">
       <RadioMap
         :markers="markers"
         @select="selectedId = $event"
         @bounds="bbox = $event"
       />
-      <div v-if="selPlace" class="card detail">
+      <div
+        v-if="selPlace"
+        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3 mt-3"
+      >
         <b>{{ selPlace.callsign }}</b> {{ selPlace.name }}
         <div>
-          <span class="tag">{{ TYPE_META[selPlace.type].label }}</span>
-          <span class="tag">{{ fmtFreq(selPlace.freqMhz) }}</span>
-          <span class="tag">{{ modeLabel(selPlace.mode) }}</span>
-          <span v-if="selPlace.shiftMhz" class="tag"
+          <span
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ TYPE_META[selPlace.type].label }}</span
+          >
+          <span
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ fmtFreq(selPlace.freqMhz) }}</span
+          >
+          <span
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ modeLabel(selPlace.mode) }}</span
+          >
+          <span
+            v-if="selPlace.shiftMhz"
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
             >Shift: {{ selPlace.shiftMhz }} MHz</span
           >
-          <span v-if="selPlace.tone" class="tag">{{ selPlace.tone }}</span>
-          <span class="tag">{{ statusLabel[selPlace.status] }}</span>
+          <span
+            v-if="selPlace.tone"
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ selPlace.tone }}</span
+          >
+          <span
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ statusLabel[selPlace.status] }}</span
+          >
         </div>
-        <div v-if="selPlace.note" class="mu">{{ selPlace.note }}</div>
-        <div v-if="auth.user" class="row" style="margin-top: 8px">
+        <div
+          v-if="selPlace.note"
+          class="text-muted dark:text-muted-dark text-xs"
+        >
+          {{ selPlace.note }}
+        </div>
+        <div v-if="auth.user" class="flex gap-2 mt-2">
           <input
             v-model="reason"
             placeholder="What's the problem? (e.g., the frequency is different)"
+            class="flex-1 min-w-0 px-[9px] py-[7px] border border-line dark:border-line-dark rounded-lg bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark"
           />
           <button
-            class="btn ghost"
-            style="flex: 0; margin: 0; white-space: nowrap"
+            class="bg-bg dark:bg-bg-dark text-ink dark:text-ink-dark border border-line dark:border-line-dark px-3.5 py-2 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
             @click="report"
           >
             Report a Problem
           </button>
         </div>
-        <div v-if="msg" class="mu">{{ msg }}</div>
+        <div v-if="msg" class="text-muted dark:text-muted-dark text-xs">
+          {{ msg }}
+        </div>
       </div>
-      <div v-if="selCheckin" class="card detail">
+      <div
+        v-if="selCheckin"
+        class="bg-surface dark:bg-surface-dark border border-line dark:border-line-dark rounded-xl p-3 mt-3"
+      >
         <b>{{ selCheckin.user.callsign ?? selCheckin.user.username }}</b>
         <template v-if="selCheckin.user.callsign">{{
           selCheckin.user.username
         }}</template>
         <div>
-          <span class="tag">{{ fmtFreq(selCheckin.freqMhz) }}</span>
-          <span class="tag">{{ modeLabel(selCheckin.mode) }}</span>
-          <span v-if="selCheckin.locationName" class="tag">{{
-            selCheckin.locationName
-          }}</span>
-          <span class="tag">Until: {{ fmtTime(selCheckin.expiresAt) }}</span>
+          <span
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ fmtFreq(selCheckin.freqMhz) }}</span
+          >
+          <span
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ modeLabel(selCheckin.mode) }}</span
+          >
+          <span
+            v-if="selCheckin.locationName"
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >{{ selCheckin.locationName }}</span
+          >
+          <span
+            class="inline-block bg-bg dark:bg-bg-dark border border-line dark:border-line-dark rounded-md px-1.5 my-0.5 mr-1 text-xs"
+            >Until: {{ fmtTime(selCheckin.expiresAt) }}</span
+          >
         </div>
-        <div v-if="selCheckin.note" class="mu">{{ selCheckin.note }}</div>
+        <div
+          v-if="selCheckin.note"
+          class="text-muted dark:text-muted-dark text-xs"
+        >
+          {{ selCheckin.note }}
+        </div>
       </div>
     </section>
   </div>
