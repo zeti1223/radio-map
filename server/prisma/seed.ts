@@ -1,9 +1,8 @@
 import "dotenv/config";
-import { Mode, PlaceType, PrismaClient } from "@prisma/client";
+import { Mode, PlaceType } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { prisma } from "../src/db";
 import { bandOf } from "../src/util";
-
-const prisma = new PrismaClient();
 
 // Real Hungarian amateur radio repeaters and stations (verify current status/tones before TX)
 const places: {
