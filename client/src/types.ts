@@ -1,0 +1,98 @@
+export type ModeKey =
+  | "FM"
+  | "SSB"
+  | "CW"
+  | "AM"
+  | "DMR"
+  | "DSTAR"
+  | "C4FM"
+  | "OTHER";
+export type PlaceType = "REPEATER" | "PARROT" | "SDR" | "STATION";
+
+export interface Place {
+  id: number;
+  type: PlaceType;
+  name: string;
+  callsign: string | null;
+  lat: number;
+  lon: number;
+  freqMhz: number | null;
+  shiftMhz: number | null;
+  mode: ModeKey;
+  band: string;
+  tone: string | null;
+  note: string | null;
+  status: "PENDING" | "VERIFIED" | "DISPUTED";
+}
+
+export interface ActiveCheckin {
+  id: number;
+  lat: number;
+  lon: number;
+  freqMhz: number;
+  mode: ModeKey;
+  band: string;
+  locationName: string | null;
+  note: string | null;
+  startedAt: string;
+  expiresAt: string;
+  endedAt?: string | null;
+  user: { callsign: string; username: string };
+}
+
+export interface MyCheckin extends Omit<ActiveCheckin, "user"> {
+  endedAt: string | null;
+}
+
+export interface User {
+  id: number;
+  callsign: string;
+  username: string;
+  role: string;
+  bio: string | null;
+}
+
+export interface Equipment {
+  id: number;
+  kind: "RADIO" | "ANTENNA" | "OTHER";
+  name: string;
+}
+
+export interface MapMarker {
+  id: string;
+  lat: number;
+  lon: number;
+  color: string;
+  label?: string;
+}
+
+export const TYPE_META: Record<string, { label: string; color: string }> = {
+  USER: { label: "Aktív rádiós", color: "#e8590c" },
+  REPEATER: { label: "Átjátszó", color: "#1c7ed6" },
+  PARROT: { label: "Papagáj", color: "#7048e8" },
+  SDR: { label: "SDR-vevő", color: "#2f9e44" },
+  STATION: { label: "Állomás", color: "#c2255c" },
+};
+
+export const MODES: { value: ModeKey; label: string }[] = [
+  { value: "FM", label: "FM" },
+  { value: "SSB", label: "SSB" },
+  { value: "CW", label: "CW" },
+  { value: "AM", label: "AM" },
+  { value: "DMR", label: "DMR" },
+  { value: "DSTAR", label: "D-STAR" },
+  { value: "C4FM", label: "C4FM" },
+  { value: "OTHER", label: "Egyéb" },
+];
+
+export const BANDS = ["HF", "2m", "70cm", "PMR", "Egyéb"];
+
+export const modeLabel = (m: string) =>
+  MODES.find((x) => x.value === m)?.label ?? m;
+export const fmtFreq = (f: number | null) =>
+  f == null ? "—" : f.toFixed(4).replace(/0$/, "") + " MHz";
+export const fmtTime = (s: string) =>
+  new Date(s).toLocaleString("hu-HU", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
