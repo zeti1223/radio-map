@@ -40,26 +40,26 @@ const max = computed(() =>
   <div class="two">
     <div>
       <div v-if="stats" class="card">
-        <h2>Statisztika</h2>
+        <h2>Statistics</h2>
         <p class="mu">
-          {{ stats.totalCheckins }} check-in · {{ stats.totalMinutes }} perc
-          összesen
+          {{ stats.totalCheckins }} check-ins · {{ stats.totalMinutes }} minutes
+          total
         </p>
-        <h3>Sávok</h3>
+        <h3>Bands</h3>
         <div v-for="b in stats.byBand" :key="b.key">
-          <div class="mu">{{ b.key }} · {{ b.minutes }} perc</div>
+          <div class="mu">{{ b.key }} · {{ b.minutes }} minutes</div>
           <div
             class="bar"
             :style="{ width: (b.minutes / max) * 100 + '%' }"
           ></div>
         </div>
-        <h3 style="margin-top: 12px">Leggyakoribb frekvenciák</h3>
+        <h3 style="margin-top: 12px">Most Common Frequencies</h3>
         <div v-for="f in stats.topFreqs" :key="f.key">
-          {{ f.key }} MHz <span class="mu">· {{ f.minutes }} perc</span>
+          {{ f.key }} MHz <span class="mu">· {{ f.minutes }} minutes</span>
         </div>
       </div>
       <div class="card" style="margin-top: 12px">
-        <h2>Napló</h2>
+        <h2>Logs</h2>
         <ul class="list">
           <li v-for="c in rows" :key="c.id">
             <b>{{ fmtFreq(c.freqMhz) }}</b> {{ modeLabel(c.mode) }}

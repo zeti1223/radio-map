@@ -27,10 +27,25 @@ export async function meRoutes(app: FastifyInstance) {
     const parsed = z
       .object({
         username: z.string().trim().min(2).max(40).optional(),
+        callsign: z
+          .string()
+          .trim()
+          .toUpperCase()
+          .regex(/^[A-Z0-9/]{3,12}$/)
+          .or(z.literal(""))
+          .transform((v) => v || null)
+          .optional(),
         bio: z.string().trim().max(500).optional(),
       })
       .safeParse(req.body);
-    if (!parsed.success) return reply.code(400).send({ error: "Hibás adatok" });
+    if (!parsed.success) return reply.code(400).send({ error: "Incorrect data" });
+    if (parsed.data.callsign) {
+      const taken = await prisma.user.findFirst({
+        where: { callsign: parsed.data.callsign, NOT: { id: req.user.id } },
+      });
+      if (taken)
+        return reply.code(409).send({ error: "This call sign is already in use" });
+    }
     const user = await prisma.user.update({
       where: { id: req.user.id },
       data: parsed.data,
@@ -45,7 +60,7 @@ export async function meRoutes(app: FastifyInstance) {
         name: z.string().trim().min(2).max(100),
       })
       .safeParse(req.body);
-    if (!parsed.success) return reply.code(400).send({ error: "Hibás adatok" });
+    if (!parsed.success) return reply.code(400).send({ error: "Incorrect data" });
     return prisma.equipment.create({
       data: { ...parsed.data, userId: req.user.id },
     });
@@ -57,7 +72,7 @@ export async function meRoutes(app: FastifyInstance) {
     return { ok: true };
   });
 
-  // Saját rádiós napló
+  // My Radio Log
   app.get("/api/me/checkins", async (req) => {
     const rows = await prisma.checkin.findMany({
       where: { userId: req.user.id },
@@ -67,7 +82,7 @@ export async function meRoutes(app: FastifyInstance) {
     return rows.map((c) => ({ ...c, freqMhz: num(c.freqMhz) }));
   });
 
-  // Statisztika: percek sávonként és a leggyakoribb frekvenciák
+  // Statistics: minutes per band and the most common frequencies
   app.get("/api/me/stats", async (req) => {
     const rows = await prisma.checkin.findMany({
       where: { userId: req.user.id },

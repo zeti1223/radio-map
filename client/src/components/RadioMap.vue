@@ -17,7 +17,7 @@ const emit = defineEmits<{
 }>();
 
 const el = ref<HTMLDivElement>();
-// A Leaflet példányokat szándékosan nem tesszük Vue reaktív állapotba
+// We intentionally do not place Leaflet instances in Vue's reactive state
 let map: L.Map;
 let layer: L.LayerGroup;
 let pickMarker: L.CircleMarker | null = null;
@@ -74,7 +74,7 @@ onMounted(() => {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> közreműködők',
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
   layer = L.layerGroup().addTo(map);
   map.on("moveend", emitBounds);

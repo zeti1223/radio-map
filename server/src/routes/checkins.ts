@@ -26,7 +26,7 @@ const withUser = {
 } as const;
 
 export async function checkinRoutes(app: FastifyInstance) {
-  // Aktív rádiósok (a térképhez): lejárt / befejezett check-in nem látszik
+  // Active radio operators (for the map): Expired / completed check-ins are not visible
   app.get("/api/checkins/active", async (req) => {
     const q = req.query as Record<string, string | undefined>;
     const where: Prisma.CheckinWhereInput = {
@@ -53,15 +53,13 @@ export async function checkinRoutes(app: FastifyInstance) {
     return rows.map(checkinOut);
   });
 
-  // Új check-in; a felhasználó korábbi aktív check-injét lezárjuk
+  // New check-in; we close the user's previous active check-in
   app.post("/api/checkins", { preHandler: requireAuth }, async (req, reply) => {
     const parsed = checkinBody.safeParse(req.body);
     if (!parsed.success)
-      return reply
-        .code(400)
-        .send({
-          error: "Hibás adatok: " + parsed.error.issues[0].path.join("."),
-        });
+      return reply.code(400).send({
+        error: "Incorrect data: " + parsed.error.issues[0].path.join("."),
+      });
     const d = parsed.data;
     const now = new Date();
     await prisma.checkin.updateMany({
@@ -87,7 +85,7 @@ export async function checkinRoutes(app: FastifyInstance) {
     return checkinOut(created);
   });
 
-  // Aktív check-in befejezése
+  // Complete active check-in
   app.post("/api/checkins/end", { preHandler: requireAuth }, async (req) => {
     const now = new Date();
     await prisma.checkin.updateMany({

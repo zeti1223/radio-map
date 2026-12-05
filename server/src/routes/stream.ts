@@ -1,7 +1,7 @@
 import { FastifyInstance } from "fastify";
 import { bus } from "../util";
 
-// Server-Sent Events: a kliens "changed" eseményre újratölti a térképet.
+// Server-Sent Events: The client reloads the map in response to a “changed” event.
 export async function streamRoutes(app: FastifyInstance) {
   app.get("/api/stream", (req, reply) => {
     reply.hijack();

@@ -21,7 +21,7 @@ const err = ref("");
 async function submit() {
   err.value = msg.value = "";
   if (!pos.value) {
-    err.value = "Válaszd ki a helyszínt a térképen.";
+    err.value = "Select the location on the map.";
     return;
   }
   try {
@@ -40,7 +40,7 @@ async function submit() {
         shiftMhz: f.shiftMhz ? Number(f.shiftMhz) : undefined,
       },
     });
-    msg.value = "Beküldve! Ellenőrzés után lesz hivatalos.";
+    msg.value = "Submitted! It will become official after review.";
     f.name = f.callsign = f.freqMhz = f.shiftMhz = f.tone = f.note = "";
     pos.value = null;
   } catch (e) {
@@ -52,26 +52,26 @@ async function submit() {
 <template>
   <div class="two">
     <form class="card" @submit.prevent="submit">
-      <h2>Új helyszín beküldése</h2>
+      <h2>Submit a New Location</h2>
       <div class="row">
         <div>
-          <label class="f">Típus</label>
+          <label class="f">Type</label>
           <select v-model="f.type">
-            <option value="REPEATER">Átjátszó</option>
-            <option value="PARROT">Papagáj</option>
-            <option value="SDR">SDR-vevő</option>
-            <option value="STATION">Állomás</option>
+            <option value="REPEATER">Repeater</option>
+            <option value="PARROT">Parrot</option>
+            <option value="SDR">SDR-receiver</option>
+            <option value="STATION">Station</option>
           </select>
         </div>
         <div>
-          <label class="f">Hívójel</label><input v-model="f.callsign" />
+          <label class="f">Call sign</label><input v-model="f.callsign" />
         </div>
       </div>
-      <label class="f">Név</label>
+      <label class="f">Name</label>
       <input v-model="f.name" required />
       <div class="row">
         <div>
-          <label class="f">Frekvencia (MHz)</label
+          <label class="f">Frequency (MHz)</label
           ><input v-model="f.freqMhz" type="number" step="0.0001" />
         </div>
         <div>
@@ -81,7 +81,7 @@ async function submit() {
       </div>
       <div class="row">
         <div>
-          <label class="f">Üzemmód</label>
+          <label class="f">Mode</label>
           <select v-model="f.mode">
             <option v-for="m in MODES" :key="m.value" :value="m.value">
               {{ m.label }}
@@ -93,17 +93,17 @@ async function submit() {
           ><input v-model="f.tone" placeholder="88.5 Hz" />
         </div>
       </div>
-      <label class="f">Megjegyzés</label>
+      <label class="f">Note</label>
       <input v-model="f.note" />
       <p class="mu">
-        Helyszín:
+        Location:
         {{
           pos
             ? pos.lat.toFixed(4) + ", " + pos.lon.toFixed(4)
-            : "kattints a térképre"
+            : "click on the map"
         }}
       </p>
-      <button class="btn" type="submit">Beküldés</button>
+      <button class="btn" type="submit">Send</button>
       <div v-if="msg" class="ok">{{ msg }}</div>
       <div v-if="err" class="err">{{ err }}</div>
     </form>

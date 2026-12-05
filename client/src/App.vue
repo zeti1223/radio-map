@@ -15,15 +15,17 @@ function logout() {
   <header class="top">
     <RouterLink to="/" class="brand">Radio<span>Hub</span></RouterLink>
     <nav>
-      <RouterLink to="/">Térkép</RouterLink>
+      <RouterLink to="/">Map</RouterLink>
       <template v-if="auth.user">
         <RouterLink to="/checkin">Check-in</RouterLink>
-        <RouterLink to="/uj-helyszin">Új helyszín</RouterLink>
-        <RouterLink to="/naplo">Napló</RouterLink>
-        <RouterLink to="/profil">{{ auth.user.callsign }}</RouterLink>
-        <a href="#" @click.prevent="logout">Kilépés</a>
+        <RouterLink to="/new-location">New location</RouterLink>
+        <RouterLink to="/log">Log</RouterLink>
+        <RouterLink to="/profile">{{
+          auth.user.callsign || auth.user.username
+        }}</RouterLink>
+        <a href="#" @click.prevent="logout">Logout</a>
       </template>
-      <RouterLink v-else to="/belepes">Belépés</RouterLink>
+      <RouterLink v-else to="/login">Login</RouterLink>
     </nav>
   </header>
   <main><RouterView /></main>

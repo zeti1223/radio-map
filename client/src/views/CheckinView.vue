@@ -32,7 +32,7 @@ const markers = computed<MapMarker[]>(() =>
           lat: active.value.lat,
           lon: active.value.lon,
           color: TYPE_META.USER.color,
-          label: "Aktív check-in",
+          label: "Active check-in",
         },
       ]
     : [],
@@ -53,7 +53,7 @@ async function submit() {
         note: f.note || undefined,
       },
     });
-    msg.value = "Bejelentkeztél, megjelensz a térképen.";
+    msg.value = "You logged in, you'll appear on the map.";
     await loadActive();
   } catch (e) {
     err.value = (e as Error).message;
@@ -71,18 +71,18 @@ async function end() {
     <form class="card" @submit.prevent="submit">
       <h2>Check-in</h2>
       <div v-if="active" class="card" style="margin-bottom: 8px">
-        <b>Aktív:</b> {{ fmtFreq(active.freqMhz) }} ·
+        <b>Active:</b> {{ fmtFreq(active.freqMhz) }} ·
         {{ modeLabel(active.mode) }}
-        <div class="mu">Eddig: {{ fmtTime(active.expiresAt) }}</div>
-        <button class="btn ghost" type="button" @click="end">Befejezés</button>
+        <div class="mu">Until: {{ fmtTime(active.expiresAt) }}</div>
+        <button class="btn ghost" type="button" @click="end">End</button>
       </div>
       <div class="row">
         <div>
-          <label class="f">Frekvencia (MHz)</label
+          <label class="f">Frequency (MHz)</label
           ><input v-model="f.freqMhz" type="number" step="0.0001" required />
         </div>
         <div>
-          <label class="f">Üzemmód</label>
+          <label class="f">Mode</label>
           <select v-model="f.mode">
             <option v-for="m in MODES" :key="m.value" :value="m.value">
               {{ m.label }}
@@ -92,7 +92,7 @@ async function end() {
       </div>
       <div class="row">
         <div>
-          <label class="f">Időtartam (perc)</label
+          <label class="f">Duration (minutes)</label
           ><input
             v-model="f.durationMin"
             type="number"
@@ -102,17 +102,17 @@ async function end() {
           />
         </div>
         <div>
-          <label class="f">Helyszín neve</label
+          <label class="f">Name of Location</label
           ><input v-model="f.locationName" />
         </div>
       </div>
-      <label class="f">Megjegyzés</label>
-      <input v-model="f.note" maxlength="300" placeholder="pl. CQ hívás" />
+      <label class="f">Note</label>
+      <input v-model="f.note" maxlength="300" placeholder="e.g., CQ call" />
       <p class="mu">
-        Kattints a térképre a helyszínhez ({{ pos.lat.toFixed(3) }},
-        {{ pos.lon.toFixed(3) }}). A helyet ~100 m-re kerekítjük.
+        Click on the map to go to the location ({{ pos.lat.toFixed(3) }},
+        {{ pos.lon.toFixed(3) }}). We'll round the distance to ~100 m.
       </p>
-      <button class="btn" type="submit">Bejelentkezés</button>
+      <button class="btn" type="submit">Login</button>
       <div v-if="msg" class="ok">{{ msg }}</div>
       <div v-if="err" class="err">{{ err }}</div>
     </form>

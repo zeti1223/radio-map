@@ -7,13 +7,13 @@ export async function requireAuth(req: FastifyRequest, reply: FastifyReply) {
   try {
     await req.jwtVerify();
   } catch {
-    return reply.code(401).send({ error: "Bejelentkezés szükséges" });
+    return reply.code(401).send({ error: "Login required" });
   }
 }
 
 export const publicUser = (u: {
   id: number;
-  callsign: string;
+  callsign: string | null;
   username: string;
   role: string;
   bio: string | null;
@@ -26,18 +26,25 @@ export const publicUser = (u: {
 });
 
 const registerSchema = z.object({
+  // Optional: empty text = no call sign
   callsign: z
     .string()
     .trim()
     .toUpperCase()
-    .regex(/^[A-Z0-9/]{3,12}$/, "Érvénytelen hívójel"),
-  username: z.string().trim().min(2, "Túl rövid név").max(40),
-  email: z.string().trim().email("Érvénytelen e-mail"),
-  password: z.string().min(8, "A jelszó legalább 8 karakter").max(100),
+    .regex(/^[A-Z0-9/]{3,12}$/, "Invalid call sign")
+    .or(z.literal(""))
+    .optional()
+    .transform((v) => v || null),
+  username: z.string().trim().min(2, "Name is too short").max(40),
+  email: z.string().trim().toLowerCase().email("Invalid e-mail"),
+  password: z
+    .string()
+    .min(8, "The password must be at least 8 characters long")
+    .max(100),
 });
 
 const loginSchema = z.object({
-  callsign: z.string().trim().toUpperCase(),
+  email: z.string().trim().toLowerCase(),
   password: z.string(),
 });
 
@@ -48,12 +55,12 @@ export async function authRoutes(app: FastifyInstance) {
       return reply.code(400).send({ error: parsed.error.issues[0].message });
     const { callsign, username, email, password } = parsed.data;
     const exists = await prisma.user.findFirst({
-      where: { OR: [{ callsign }, { email }] },
+      where: { OR: [...(callsign ? [{ callsign }] : []), { email }] },
     });
     if (exists)
       return reply
         .code(409)
-        .send({ error: "Ez a hívójel vagy e-mail már foglalt" });
+        .send({ error: "This call sign or email address is already taken" });
     const user = await prisma.user.create({
       data: {
         callsign,
@@ -73,15 +80,16 @@ export async function authRoutes(app: FastifyInstance) {
 
   app.post("/api/auth/login", async (req, reply) => {
     const parsed = loginSchema.safeParse(req.body);
-    if (!parsed.success) return reply.code(400).send({ error: "Hibás adatok" });
+    if (!parsed.success)
+      return reply.code(400).send({ error: "Incorrect data" });
     const user = await prisma.user.findUnique({
-      where: { callsign: parsed.data.callsign },
+      where: { email: parsed.data.email },
     });
     if (
       !user ||
       !(await bcrypt.compare(parsed.data.password, user.passwordHash))
     ) {
-      return reply.code(401).send({ error: "Hibás hívójel vagy jelszó" });
+      return reply.code(401).send({ error: "Invalid e-mail or password" });
     }
     return {
       token: app.jwt.sign(

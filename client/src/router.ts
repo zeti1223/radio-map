@@ -5,24 +5,24 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: "/", component: () => import("./views/MapView.vue") },
-    { path: "/belepes", component: () => import("./views/LoginView.vue") },
+    { path: "/login", component: () => import("./views/LoginView.vue") },
     {
       path: "/checkin",
       component: () => import("./views/CheckinView.vue"),
       meta: { auth: true },
     },
     {
-      path: "/naplo",
+      path: "/log",
       component: () => import("./views/HistoryView.vue"),
       meta: { auth: true },
     },
     {
-      path: "/profil",
+      path: "/profile",
       component: () => import("./views/ProfileView.vue"),
       meta: { auth: true },
     },
     {
-      path: "/uj-helyszin",
+      path: "/new-location",
       component: () => import("./views/SubmitPlaceView.vue"),
       meta: { auth: true },
     },
@@ -30,5 +30,5 @@ export const router = createRouter({
 });
 
 router.beforeEach((to) => {
-  if (to.meta.auth && !useAuth().user) return "/belepes";
+  if (to.meta.auth && !useAuth().user) return "/login";
 });

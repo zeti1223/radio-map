@@ -8,7 +8,7 @@ import "./style.css";
 const app = createApp(App);
 app.use(createPinia());
 
-// Mielőtt a router dolgozik, betöltjük a belépett felhasználót
+// Before the router starts running, we load the logged-in user
 useAuth()
   .loadMe()
   .finally(() => {

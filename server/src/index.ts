@@ -12,7 +12,7 @@ async function main() {
   const secret = process.env.JWT_SECRET;
   if (!secret)
     throw new Error(
-      "Hiányzik a JWT_SECRET (másold le a .env.example-t .env néven)",
+      "JWT_SECRET is missing (copy .env.example to .env)",
     );
 
   const app = Fastify({ logger: true });

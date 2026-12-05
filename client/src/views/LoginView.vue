@@ -13,7 +13,7 @@ async function submit() {
   err.value = "";
   try {
     if (registering.value) await auth.register({ ...f });
-    else await auth.login(f.callsign, f.password);
+    else await auth.login(f.email, f.password);
     router.push("/");
   } catch (e) {
     err.value = (e as Error).message;
@@ -23,24 +23,23 @@ async function submit() {
 
 <template>
   <form class="card narrow" @submit.prevent="submit">
-    <h2>{{ registering ? "Regisztráció" : "Belépés" }}</h2>
-    <label class="f">Hívójel</label>
-    <input v-model="f.callsign" placeholder="HA5ABC" required />
+    <h2>{{ registering ? "Registration" : "Login" }}</h2>
+    <label class="f">E-mail</label>
+    <input v-model="f.email" type="email" autocomplete="email" required />
     <template v-if="registering">
-      <label class="f">Név</label>
+      <label class="f">Name</label>
       <input v-model="f.username" required />
-      <label class="f">E-mail</label>
-      <input v-model="f.email" type="email" required />
+      <label class="f">Call sign (optional)</label>
+      <input v-model="f.callsign" placeholder="HA5ABC" />
     </template>
-    <label class="f">Jelszó</label>
+    <label class="f">Password</label>
     <input v-model="f.password" type="password" required />
     <button class="btn" type="submit">
-      {{ registering ? "Fiók létrehozása" : "Belépés" }}
+      {{ registering ? "Create Account" : "Login" }}
     </button>
     <button class="btn ghost" type="button" @click="registering = !registering">
-      {{ registering ? "Van már fiókom" : "Új fiók" }}
+      {{ registering ? "I already have an account" : "New Account" }}
     </button>
     <div v-if="err" class="err">{{ err }}</div>
-    <p class="mu">Seed után: HA5DEMO / demo1234</p>
   </form>
 </template>

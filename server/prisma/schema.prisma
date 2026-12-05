@@ -1,4 +1,4 @@
-// MariaDB-t a Prisma "mysql" providerrel kezeli.
+// MariaDB is managed using Prisma's “mysql” provider.
 generator client {
   provider = "prisma-client-js"
 }
@@ -53,7 +53,7 @@ enum EquipmentKind {
 
 model User {
   id           Int         @id @default(autoincrement())
-  callsign     String      @unique @db.VarChar(16)
+  callsign     String?     @unique @db.VarChar(16)
   username     String      @db.VarChar(40)
   email        String      @unique
   passwordHash String
@@ -76,7 +76,7 @@ model Equipment {
   @@index([userId])
 }
 
-// Átjátszók, papagájok, SDR-ek, ismert állomások
+// Repeaters, parrots, SDRs, known stations
 model Place {
   id            Int         @id @default(autoincrement())
   type          PlaceType
@@ -88,7 +88,7 @@ model Place {
   shiftMhz      Decimal?    @db.Decimal(6, 3)
   mode          Mode        @default(FM)
   band          String      @db.VarChar(10)
-  tone          String?     @db.VarChar(40) // CTCSS / DCS / színkód
+  tone          String?     @db.VarChar(40) // CTCSS / DCS / color code
   note          String?     @db.VarChar(500)
   status        PlaceStatus @default(PENDING)
   submittedById Int?
@@ -100,7 +100,7 @@ model Place {
   @@index([type, band])
 }
 
-// "Éppen rádiózom" bejelentkezések. Aktív: expiresAt > NOW() és endedAt IS NULL
+// “I'm on the radio right now” check-ins. Active: expiresAt > NOW() and endedAt IS NULL
 model Checkin {
   id           Int       @id @default(autoincrement())
   userId       Int

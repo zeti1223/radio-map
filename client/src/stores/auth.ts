@@ -15,17 +15,17 @@ export const useAuth = defineStore("auth", () => {
     }
   }
 
-  async function login(callsign: string, password: string) {
+  async function login(email: string, password: string) {
     const r = await api<{ token: string; user: User }>("/auth/login", {
       method: "POST",
-      body: { callsign, password },
+      body: { email, password },
     });
     setToken(r.token);
     user.value = r.user;
   }
 
   async function register(data: {
-    callsign: string;
+    callsign?: string;
     username: string;
     email: string;
     password: string;

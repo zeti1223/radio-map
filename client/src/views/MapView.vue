@@ -47,7 +47,7 @@ watch(
   { deep: true },
 );
 
-// Valós idejű frissítés: a szerver SSE-vel szól, ha változott valami
+// Real-time update: the server sends an SSE notification if something has changed
 let es: EventSource | null = null;
 onMounted(() => {
   es = new EventSource("/api/stream");
@@ -71,7 +71,7 @@ const markers = computed<MapMarker[]>(() => [
     lat: c.lat,
     lon: c.lon,
     color: TYPE_META.USER.color,
-    label: c.user.callsign,
+    label: c.user.callsign ?? c.user.username,
   })),
 ]);
 
@@ -79,7 +79,9 @@ const items = computed(() => [
   ...checkins.value.map((c) => ({
     id: "c" + c.id,
     color: TYPE_META.USER.color,
-    title: c.user.callsign + " · " + c.user.username,
+    title: c.user.callsign
+      ? c.user.callsign + " · " + c.user.username
+      : c.user.username,
     sub: fmtFreq(c.freqMhz) + " · " + modeLabel(c.mode),
   })),
   ...places.value.map((p) => ({
@@ -102,9 +104,9 @@ const selCheckin = computed(() =>
 );
 
 const statusLabel = {
-  PENDING: "Ellenőrzésre vár",
-  VERIFIED: "Ellenőrzött",
-  DISPUTED: "Vitatott adat",
+  PENDING: "Pending review",
+  VERIFIED: "Verified",
+  DISPUTED: "Disputed data",
 };
 
 async function report() {
@@ -114,7 +116,7 @@ async function report() {
       method: "POST",
       body: { reason: reason.value },
     });
-    msg.value = "Köszönjük a jelentést!";
+    msg.value = "Thank you for the report!";
     reason.value = "";
     load();
   } catch (e) {
@@ -126,27 +128,27 @@ async function report() {
 <template>
   <div class="split">
     <aside class="card">
-      <h3>Szűrők</h3>
+      <h3>Filters</h3>
       <div class="chips">
         <label v-for="(m, k) in TYPE_META" :key="k" class="chip">
           <input v-model="types" type="checkbox" :value="k" />
           <i class="dot" :style="{ background: m.color }"></i>{{ m.label }}
         </label>
       </div>
-      <input v-model="q" placeholder="Keresés: hívójel, név" />
+      <input v-model="q" placeholder="Search: call sign, name" />
       <div class="row" style="margin-top: 8px">
         <select v-model="band">
-          <option value="">Minden sáv</option>
+          <option value="">All bands</option>
           <option v-for="b in BANDS" :key="b">{{ b }}</option>
         </select>
         <select v-model="mode">
-          <option value="">Minden mód</option>
+          <option value="">All mode</option>
           <option v-for="m in MODES" :key="m.value" :value="m.value">
             {{ m.label }}
           </option>
         </select>
       </div>
-      <h3 style="margin-top: 14px">Találatok ({{ items.length }})</h3>
+      <h3 style="margin-top: 14px">Results ({{ items.length }})</h3>
       <ul class="list">
         <li v-for="it in items" :key="it.id" @click="selectedId = it.id">
           <i class="dot" :style="{ background: it.color }"></i>
@@ -178,27 +180,30 @@ async function report() {
         <div v-if="auth.user" class="row" style="margin-top: 8px">
           <input
             v-model="reason"
-            placeholder="Mi a hibás? (pl. más a frekvencia)"
+            placeholder="What's the problem? (e.g., the frequency is different)"
           />
           <button
             class="btn ghost"
             style="flex: 0; margin: 0; white-space: nowrap"
             @click="report"
           >
-            Hiba jelentése
+            Report a Problem
           </button>
         </div>
         <div v-if="msg" class="mu">{{ msg }}</div>
       </div>
       <div v-if="selCheckin" class="card detail">
-        <b>{{ selCheckin.user.callsign }}</b> {{ selCheckin.user.username }}
+        <b>{{ selCheckin.user.callsign ?? selCheckin.user.username }}</b>
+        <template v-if="selCheckin.user.callsign">{{
+          selCheckin.user.username
+        }}</template>
         <div>
           <span class="tag">{{ fmtFreq(selCheckin.freqMhz) }}</span>
           <span class="tag">{{ modeLabel(selCheckin.mode) }}</span>
           <span v-if="selCheckin.locationName" class="tag">{{
             selCheckin.locationName
           }}</span>
-          <span class="tag">Eddig: {{ fmtTime(selCheckin.expiresAt) }}</span>
+          <span class="tag">Until: {{ fmtTime(selCheckin.expiresAt) }}</span>
         </div>
         <div v-if="selCheckin.note" class="mu">{{ selCheckin.note }}</div>
       </div>

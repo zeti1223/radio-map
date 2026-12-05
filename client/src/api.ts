@@ -2,7 +2,7 @@ let token: string | null = null;
 try {
   token = localStorage.getItem("rh_token");
 } catch {
-  /* nincs tárhely */
+  /* No storage space */
 }
 
 export function setToken(t: string | null) {
@@ -11,7 +11,7 @@ export function setToken(t: string | null) {
     if (t) localStorage.setItem("rh_token", t);
     else localStorage.removeItem("rh_token");
   } catch {
-    /* nincs tárhely */
+    /* No storage space */
   }
 }
 
@@ -31,7 +31,7 @@ export async function api<T>(
   });
   if (!res.ok) {
     const e = await res.json().catch(() => ({}));
-    throw new Error(e.error ?? "Hiba történt (" + res.status + ")");
+    throw new Error(e.error ?? "Error (" + res.status + ")");
   }
   return res.json() as Promise<T>;
 }

@@ -37,7 +37,7 @@ export interface ActiveCheckin {
   startedAt: string;
   expiresAt: string;
   endedAt?: string | null;
-  user: { callsign: string; username: string };
+  user: { callsign: string | null; username: string };
 }
 
 export interface MyCheckin extends Omit<ActiveCheckin, "user"> {
@@ -46,7 +46,7 @@ export interface MyCheckin extends Omit<ActiveCheckin, "user"> {
 
 export interface User {
   id: number;
-  callsign: string;
+  callsign: string | null;
   username: string;
   role: string;
   bio: string | null;
@@ -67,11 +67,11 @@ export interface MapMarker {
 }
 
 export const TYPE_META: Record<string, { label: string; color: string }> = {
-  USER: { label: "Aktív rádiós", color: "#e8590c" },
-  REPEATER: { label: "Átjátszó", color: "#1c7ed6" },
-  PARROT: { label: "Papagáj", color: "#7048e8" },
-  SDR: { label: "SDR-vevő", color: "#2f9e44" },
-  STATION: { label: "Állomás", color: "#c2255c" },
+  USER: { label: "Active radio", color: "#e8590c" },
+  REPEATER: { label: "Repeater", color: "#1c7ed6" },
+  PARROT: { label: "Parrot", color: "#7048e8" },
+  SDR: { label: "SDR-receiver", color: "#2f9e44" },
+  STATION: { label: "Station", color: "#c2255c" },
 };
 
 export const MODES: { value: ModeKey; label: string }[] = [
@@ -82,10 +82,10 @@ export const MODES: { value: ModeKey; label: string }[] = [
   { value: "DMR", label: "DMR" },
   { value: "DSTAR", label: "D-STAR" },
   { value: "C4FM", label: "C4FM" },
-  { value: "OTHER", label: "Egyéb" },
+  { value: "OTHER", label: "Other" },
 ];
 
-export const BANDS = ["HF", "2m", "70cm", "PMR", "Egyéb"];
+export const BANDS = ["HF", "2m", "70cm", "PMR", "Other"];
 
 export const modeLabel = (m: string) =>
   MODES.find((x) => x.value === m)?.label ?? m;
