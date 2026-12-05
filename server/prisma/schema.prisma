@@ -1,0 +1,135 @@
+// MariaDB-t a Prisma "mysql" providerrel kezeli.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  VERIFIED
+  MODERATOR
+  ADMIN
+}
+
+enum PlaceType {
+  REPEATER
+  PARROT
+  SDR
+  STATION
+}
+
+enum PlaceStatus {
+  PENDING
+  VERIFIED
+  DISPUTED
+}
+
+enum Mode {
+  FM
+  SSB
+  CW
+  AM
+  DMR
+  DSTAR
+  C4FM
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum EquipmentKind {
+  RADIO
+  ANTENNA
+  OTHER
+}
+
+model User {
+  id           Int         @id @default(autoincrement())
+  callsign     String      @unique @db.VarChar(16)
+  username     String      @db.VarChar(40)
+  email        String      @unique
+  passwordHash String
+  role         Role        @default(USER)
+  bio          String?     @db.VarChar(500)
+  createdAt    DateTime    @default(now())
+  equipment    Equipment[]
+  checkins     Checkin[]
+  places       Place[]
+  reports      Report[]
+}
+
+model Equipment {
+  id     Int           @id @default(autoincrement())
+  userId Int
+  kind   EquipmentKind
+  name   String        @db.VarChar(100)
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Átjátszók, papagájok, SDR-ek, ismert állomások
+model Place {
+  id            Int         @id @default(autoincrement())
+  type          PlaceType
+  name          String      @db.VarChar(100)
+  callsign      String?     @db.VarChar(16)
+  lat           Float
+  lon           Float
+  freqMhz       Decimal?    @db.Decimal(9, 4)
+  shiftMhz      Decimal?    @db.Decimal(6, 3)
+  mode          Mode        @default(FM)
+  band          String      @db.VarChar(10)
+  tone          String?     @db.VarChar(40) // CTCSS / DCS / színkód
+  note          String?     @db.VarChar(500)
+  status        PlaceStatus @default(PENDING)
+  submittedById Int?
+  createdAt     DateTime    @default(now())
+  submittedBy   User?       @relation(fields: [submittedById], references: [id], onDelete: SetNull)
+  reports       Report[]
+
+  @@index([lat, lon])
+  @@index([type, band])
+}
+
+// "Éppen rádiózom" bejelentkezések. Aktív: expiresAt > NOW() és endedAt IS NULL
+model Checkin {
+  id           Int       @id @default(autoincrement())
+  userId       Int
+  freqMhz      Decimal   @db.Decimal(9, 4)
+  mode         Mode
+  band         String    @db.VarChar(10)
+  lat          Float
+  lon          Float
+  locationName String?   @db.VarChar(100)
+  note         String?   @db.VarChar(300)
+  startedAt    DateTime  @default(now())
+  expiresAt    DateTime
+  endedAt      DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([userId, startedAt])
+  @@index([lat, lon])
+}
+
+model Report {
+  id        Int          @id @default(autoincrement())
+  placeId   Int
+  userId    Int
+  reason    String       @db.VarChar(500)
+  status    ReportStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+  place     Place        @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([placeId, status])
+}
